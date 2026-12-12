@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeae1">
+<meta name="description" content="半場一對一。選擇過人或三分，抓準出手時機，看看 AIGC 影片如何接成一場籃球對決。">
+<title>半場挑戰｜半場一對一</title>
+<link rel="stylesheet" href="./style.css?v=36">
+<script src="./rules.js?v=38" defer></script>
+<script src="./clips.js?v=26" defer></script>
+<script src="./game.js?v=37" defer></script>
+
+</head>
+<body>
+<header class="site-header">
+  <div class="shell topbar">
+    <a href="./" class="brand" aria-label="半場挑戰首頁"><span class="brand-mark" aria-hidden="true">HC</span><span>半場挑戰<small>HALF COURT BASKETBALL</small></span></a>
+    <section class="scoreboard" aria-label="即時比分"><div class="scores">
+          <div id="player-score-card"><div class="team"><img src="./art/home.jpg" alt=""><div><b>HOME / #04</b><span>玩家</span></div></div><strong id="player-score">0</strong></div>
+          <div id="cpu-score-card"><div class="team"><img src="./art/away.jpg" alt=""><div><b>AWAY / #09</b><span>對手</span></div></div><strong id="cpu-score">0</strong></div>
+        </div>
+        </section>
+    <div class="top-actions"><button id="sound" class="plain" type="button" aria-pressed="false">開啟聲音</button><button id="fullscreen" type="button" class="plain">全螢幕</button><button id="restart" type="button" class="plain" hidden>重開</button></div>
+  </div>
+</header>
+<main class="shell">
+  
+  <div class="layout">
+    <section class="play-area" aria-label="比賽畫面">
+      <div class="stage" id="stage" data-mode="home">
+        <div class="stage-media" id="stage-media" aria-hidden="true"></div>
+        <div class="stage-shade"></div>
+        <div class="stage-top"><span id="stage-tag">半場挑戰</span><b id="play-badge" aria-hidden="true" hidden></b><button id="focus-play" class="focus-play" type="button" hidden><kbd>F</kbd><i class="charge-cell" aria-hidden="true"></i><i class="charge-cell" aria-hidden="true"></i><b id="focus-status">專注蓄能中</b></button><span class="match-format">先取 <strong class="target-score">11</strong> 分</span><span id="stage-source" class="sr-only" hidden></span></div>
+        <div class="focus-ribbon" id="focus-ribbon" aria-hidden="true" hidden><b>專注已就緒</b></div>
+        <div class="stage-content">
+          <div class="cover-word" aria-hidden="true">HALF<br><em>COURT</em></div>
+          <p id="stage-kicker" class="stage-kicker">ONE ON ONE</p>
+          <h2 id="stage-title">球場上見。</h2>
+          <p id="stage-detail">選擇進攻方式，抓準時機出手。</p>
+          <div class="entry-actions"><button id="start" type="button" class="primary">完整比賽 <span aria-hidden="true">→</span></button><button id="clutch-start" type="button" class="clutch-entry">逆轉賽點 <b>8 : 10</b></button><button id="choose-mode" type="button" class="clutch-entry" hidden>重選模式</button></div>
+        </div>
+      </div>
+      <div class="controls" id="controls">
+        <div class="control-text"><span id="control-title">準備開始</span><small id="control-detail">鍵盤或滑鼠皆可操作</small></div>
+        <div id="review" class="review" hidden>
+          <div class="review-label"><strong id="review-grade"></strong><small id="review-caption"></small></div>
+          <div class="review-track" aria-hidden="true"><i class="review-zone"></i><i class="review-needle"></i></div>
+        </div>
+        <div id="choices" class="choices" hidden>
+          <button id="drive" class="outline" type="button"><kbd>1</kbd> 過人<small class="shot-tip">突破後選招</small></button>
+          <button id="three" class="outline" type="button"><kbd>2</kbd> 三分<small class="shot-tip">外線 · 3 分</small></button>
+        </div>
+        <div id="finish-choices" class="choices" hidden>
+          <button id="jump" class="outline" type="button"><kbd>1</kbd> 投籃<small class="shot-tip">中距離 · 2 分</small></button>
+          <button id="layup" class="outline" type="button"><kbd>2</kbd> 上籃<small class="shot-tip">寬區間 · 2 分</small></button>
+          <button id="dunk" class="outline" type="button"><kbd>3</kbd> 灌籃<small class="shot-tip">窄區間 · 2 分</small></button>
+        </div>
+        <div id="shot-panel" class="shot-panel" hidden>
+          <div class="meter" id="meter" aria-hidden="true"><span id="ideal-zone"></span><span id="needle"></span></div>
+          <button id="shoot" class="primary shoot" type="button"><kbd>Space</kbd><span id="action-label">出手</span></button>
+        </div>
+      </div>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
